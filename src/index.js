@@ -66,16 +66,36 @@ function scanText(text, location) {
 
 async function readIssue(issueKey) {
   const response = await api.asUser().requestJira(
-    route`/rest/api/3/issue/${issueKey}?fields=description,comment`,
+    route`/rest/api/3/issue/${issueKey}?fields=description`,
     { headers: { Accept: 'application/json' } },
   );
   if (!response.ok) throw new Error(`Jira returned ${response.status} while reading ${issueKey}.`);
   return response.json();
 }
 
-async function collectFindings(issue) {
+async function readComments(issueKey) {
+  const comments = [];
+  let startAt = 0;
+
+  while (true) {
+    const response = await api.asUser().requestJira(
+      route`/rest/api/3/issue/${issueKey}/comment?startAt=${startAt}&maxResults=100`,
+      { headers: { Accept: 'application/json' } },
+    );
+    if (!response.ok) throw new Error(`Jira returned ${response.status} while reading comments for ${issueKey}.`);
+    const page = await response.json();
+    const pageComments = page.comments ?? [];
+    comments.push(...pageComments);
+    startAt += pageComments.length;
+    if (page.isLast || pageComments.length === 0 || startAt >= page.total) break;
+  }
+
+  return comments;
+}
+
+async function collectFindings(issueKey, issue) {
   const findings = scanText(flattenText(issue.fields.description), 'description');
-  const comments = issue.fields.comment?.comments ?? [];
+  const comments = await readComments(issueKey);
   for (const comment of comments) {
     findings.push(...scanText(flattenText(comment.body), `comment ${comment.id}`));
   }
@@ -88,7 +108,7 @@ export async function scanIssue({ issueKey }) {
   }
   const key = issueKey.trim().toUpperCase();
   const issue = await readIssue(key);
-  const findings = await collectFindings(issue);
+  const findings = await collectFindings(key, issue);
   return {
     issueKey: key,
     findingCount: findings.length,
