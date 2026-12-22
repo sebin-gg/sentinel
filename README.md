@@ -41,6 +41,9 @@ module (`sentinel-agent`), two `action` modules (`scan-issue` and
 exports in `src/index.js`. The resolver uses the Forge `@forge/api` package and
 Jira REST API v3. The app requests only `read:jira-work` and `write:jira-work`.
 
+See [PRIVACY.md](PRIVACY.md) for data handling details and
+[docs/demo-script.md](docs/demo-script.md) for the demo outline.
+
 ## Local checks
 
 ```sh
