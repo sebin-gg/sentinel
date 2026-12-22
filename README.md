@@ -4,6 +4,12 @@ Sentinel is a Forge Rovo agent for deterministic secret and PII checks in Jira
 issue descriptions and comments. It makes no LLM calls and contacts no external
 services.
 
+## Demo
+
+[Watch the 1:24 public demo](https://youtu.be/mVpkI1Be3yI). It shows the local
+scanner preview with synthetic data; the target Jira site does not expose a
+live Rovo agent.
+
 ## Install
 
 1. Open the production install link supplied with this submission.
@@ -48,4 +54,13 @@ See [PRIVACY.md](PRIVACY.md) for data handling details and
 
 ```sh
 forge lint
+pnpm test
+pnpm demo
 ```
+
+`pnpm test` runs the scanner's Node.js built-in tests for Jira document text,
+token detection, masking, and repeat scans.
+`pnpm demo` runs the same deterministic scanner against synthetic Jira-shaped
+description and comment data. It is a local scanner preview, not a live Rovo
+interaction. The production app's live Rovo entry point depends on Rovo being
+available in the target Jira site.

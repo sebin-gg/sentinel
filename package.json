@@ -1,4 +1,9 @@
 {
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "test": "node --test"
+  },
+  "type": "module",
   "dependencies": {
     "@forge/api": "^8.6.1"
   },
