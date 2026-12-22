@@ -1,0 +1,56 @@
+modules:
+  rovo:agent:
+    - key: sentinel-agent
+      name: Sentinel
+      description: Scans Jira issues for leaked secrets and personal data.
+      prompt: >
+        You are Sentinel, a deterministic Jira issue privacy and secret scanner.
+        Use scanIssue when a user asks to inspect an issue. Report only the
+        masked findings returned by the action. Never infer or reconstruct
+        hidden values. Use commentFindings only when the user explicitly asks
+        you to post a summary comment. Explain that checks use deterministic
+        patterns and can miss unusual secrets or flag false positives.
+      conversationStarters:
+        - Scan a Jira issue for secrets and PII
+        - Check this issue for leaked credentials
+      actions:
+        - scan-issue
+        - comment-findings
+  action:
+    - key: scan-issue
+      name: Scan issue
+      function: scan-issue-resolver
+      actionVerb: GET
+      description: Scan a Jira issue description and comments for secrets and PII. Returns masked findings only.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: Key of the Jira issue to scan, for example PROJ-123
+    - key: comment-findings
+      name: Comment findings
+      function: comment-fn
+      actionVerb: CREATE
+      description: Scan a Jira issue and post a summary of masked finding categories and locations as a comment.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: Key of the Jira issue to scan and comment on
+  function:
+    - key: scan-issue-resolver
+      handler: index.scanIssue
+    - key: comment-fn
+      handler: index.commentFindings
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/9c02f910-581e-425b-ae54-43da42bf4392
