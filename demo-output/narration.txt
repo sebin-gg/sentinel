@@ -1,0 +1,7 @@
+Sentinel is a Forge app designed to help software teams catch leaked data in Jira issues. This short clip is a local scanner preview. The current Atlassian site exposes no Rovo agents, so this is not a live Rovo run.
+
+Here we use the synthetic KAN-4 fixture. It contains examples of an AWS access key, GitHub token, JWT, email, a private key block in a comment, and a random high-entropy string. None are real credentials.
+
+The preview runs the same scanner module used by the Forge resolver. It detects six possible findings, returns their category and location, and masks values. The key stays hidden, email names are partially masked, and private keys are fully redacted. High entropy can catch unknown token-like strings, though it may flag harmless values. Unusual or encoded credentials may be missed.
+
+The manifest declares a Rovo agent, action modules for scanning and posting a summary, and function modules that use the Jira REST API. Sentinel makes no LLM calls and no external service requests. The source and production install link are in the project. The end-to-end Rovo interaction still needs a site where Rovo is available.
