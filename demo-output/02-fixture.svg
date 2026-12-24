@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
+<rect width="100%" height="100%" fill="#101828"/><text x="120" y="150" fill="#23c7a8" font-family="Arial" font-size="34" font-weight="700">01 · SYNTHETIC JIRA ISSUE</text>
+<text x="120" y="250" fill="#ffffff" font-family="Arial" font-size="58" font-weight="700">KAN-4 · Sentinel scan demo</text>
+<rect x="120" y="320" width="1680" height="610" rx="22" fill="#172a45" stroke="#385474" stroke-width="2"/>
+<text x="170" y="405" fill="#b9c9dc" font-family="Arial" font-size="32">Description and comment include fake examples of:</text>
+<text x="190" y="495" fill="#ffffff" font-family="Arial" font-size="32">AWS key · GitHub token · JWT · email</text>
+<text x="190" y="565" fill="#ffffff" font-family="Arial" font-size="32">PEM private key block · high-entropy string</text>
+<rect x="170" y="650" width="1510" height="115" rx="16" fill="#233c59"/>
+<text x="205" y="720" fill="#f6bd60" font-family="Arial" font-size="29">Every sample is synthetic; no real credentials are present.</text>
+<text x="120" y="1000" fill="#91a4ba" font-family="Arial" font-size="24">The fixture mirrors Jira rich text and a separate comment body.</text>
+</svg>
